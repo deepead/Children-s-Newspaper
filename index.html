@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儿童识字小报生成器</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero hero-centered">
+      <p class="eyebrow">专为 5-9 岁儿童设计的识字学习工具</p>
+      <h1>儿童识字小报生成器</h1>
+      <p class="hero-text">输入主题和标题，自动联想识字词汇，生成 Prompt，并调用 Nano Banana 生成小报图片。</p>
+    </header>
+
+    <main class="main-board">
+      <section class="panel api-panel">
+        <div class="section-title-row">
+          <h2>API 设置</h2>
+          <span id="configBadge" class="soft-badge">未配置</span>
+        </div>
+
+        <div class="api-form-row">
+          <label class="field api-key-field">
+            <span>Nano Banana Pro API Key:</span>
+            <input id="apiKeyInput" type="password" placeholder="请输入 API Key">
+          </label>
+          <button id="saveApiKeyButton" class="primary-button">保存密钥</button>
+        </div>
+
+        <p id="configStatus" class="subtle-text">正在检测本地配置...</p>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="section-title-row">
+          <h2>基础信息</h2>
+          <div class="action-row">
+            <button id="generatePromptButton" class="ghost-button">生成词汇</button>
+            <button id="generateImageButton" class="primary-button">生成识字小报</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>主题 / 场景</span>
+            <input id="themeInput" type="text" placeholder="例如：超市、医院、公园">
+          </label>
+
+          <label class="field">
+            <span>小报标题</span>
+            <input id="titleInput" type="text" placeholder="例如：《走进超市》">
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <label class="field compact-field">
+            <span>画幅比例</span>
+            <select id="aspectRatioSelect">
+              <option value="3:4">3:4</option>
+              <option value="4:5">4:5</option>
+              <option value="9:16">9:16</option>
+            </select>
+          </label>
+          <label class="field compact-field">
+            <span>清晰度</span>
+            <select id="resolutionSelect">
+              <option value="1K">1K</option>
+              <option value="2K">2K</option>
+              <option value="4K">4K</option>
+            </select>
+          </label>
+          <label class="field compact-field">
+            <span>输出格式</span>
+            <select id="outputFormatSelect">
+              <option value="png">png</option>
+              <option value="jpg">jpg</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="messageBox" class="message-box"></p>
+      </section>
+
+      <section class="panel vocab-panel">
+        <div class="section-title-row section-title-row-wrap">
+          <h2>识字词汇预览</h2>
+          <div class="action-row">
+            <button id="shuffleVocabularyButton" class="ghost-button">重新生成词汇</button>
+            <button id="resetVocabularyButton" class="ghost-button">恢复默认词汇</button>
+          </div>
+        </div>
+
+        <div id="vocabularyCards" class="vocabulary-cards"></div>
+      </section>
+
+      <section class="panel editor-panel">
+        <div class="section-title-row section-title-row-wrap">
+          <h2>词汇编辑</h2>
+          <span class="subtle-text">点击下面的输入框可以直接修改拼音和汉字。</span>
+        </div>
+
+        <div class="editor-groups">
+          <div class="editor-group">
+            <h3>核心角色与设施</h3>
+            <div id="coreList" class="word-list"></div>
+          </div>
+          <div class="editor-group">
+            <h3>常见物品 / 工具</h3>
+            <div id="itemsList" class="word-list"></div>
+          </div>
+          <div class="editor-group">
+            <h3>环境与装饰</h3>
+            <div id="environmentList" class="word-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel prompt-panel">
+        <div class="section-title-row">
+          <h2>Prompt 预览</h2>
+          <button id="copyPromptButton" class="ghost-button">复制 Prompt</button>
+        </div>
+        <textarea id="promptOutput" class="prompt-output" readonly placeholder="生成后会在这里显示完整 Prompt"></textarea>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="section-title-row">
+          <h2>生成结果</h2>
+          <span id="taskStatus" class="status-pill">未开始</span>
+        </div>
+
+        <p id="taskMessage" class="subtle-text">先生成词汇，再点击“生成识字小报”。</p>
+        <div id="imageResult" class="image-result hidden">
+          <img id="resultImage" alt="生成结果预览">
+          <a id="downloadLink" class="primary-button" href="#" target="_blank" rel="noreferrer">打开图片</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
